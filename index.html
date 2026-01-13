@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+		/>
+		<title>Magazzino</title>
+
+		<link rel="stylesheet" href="style.css" />
+
+		<link rel="manifest" href="manifest.json" />
+
+		<link rel="icon" type="image/png" href="icon.png" />
+
+		<link rel="icon" type="image/svg+xml" href="icon.svg" />
+
+		<link rel="apple-touch-icon" href="icon.png" />
+
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta
+			name="apple-mobile-web-app-status-bar-style"
+			content="black-translucent"
+		/>
+	</head>
+	<body>
+		<div id="toolbar">
+			<button
+				id="btn-mode"
+				class="btn-main btn-mode-base"
+				onclick="toggleMode()"
+			>
+				MODIFICA
+			</button>
+
+			<div id="tools-panel">
+				<div class="tool-group">
+					<label>Nome</label>
+					<input
+						type="text"
+						id="inp-name"
+						class="inp-toolbar"
+						placeholder="Es. A1"
+						oninput="updateBancaleProps()"
+					/>
+				</div>
+				<div class="tool-group">
+					<label>Largh.</label>
+					<select
+						id="inp-w"
+						class="inp-toolbar"
+						onchange="updateBancaleProps()"
+					>
+						<option value="40">40</option>
+						<option value="60">60</option>
+						<option value="80">80</option>
+						<option value="100">100</option>
+						<option value="120">120</option>
+						<option value="140">140</option>
+						<option value="160">160</option>
+						<option value="180">180</option>
+						<option value="200">200</option>
+						<option value="240">240</option>
+						<option value="300">300</option>
+					</select>
+				</div>
+				<div class="tool-group">
+					<label>Alt.</label>
+					<select
+						id="inp-h"
+						class="inp-toolbar"
+						onchange="updateBancaleProps()"
+					>
+						<option value="40">40</option>
+						<option value="60">60</option>
+						<option value="80">80</option>
+						<option value="100">100</option>
+						<option value="120">120</option>
+						<option value="140">140</option>
+						<option value="160">160</option>
+						<option value="180">180</option>
+						<option value="200">200</option>
+						<option value="240">240</option>
+						<option value="300">300</option>
+					</select>
+				</div>
+				<div class="tool-group" style="flex-grow: 1; max-width: 100px">
+					<label>Sfondo</label>
+					<input
+						type="color"
+						id="inp-bg"
+						onchange="updateBancaleProps()"
+					/>
+				</div>
+				<div class="tool-group" style="flex-grow: 1; max-width: 100px">
+					<label>Testo</label>
+					<input
+						type="color"
+						id="inp-color"
+						onchange="updateBancaleProps()"
+					/>
+				</div>
+				<div class="btn-del-container">
+					<button class="btn-del" onclick="richiediEliminazione()">
+						<span>🗑 ELIMINA</span>
+					</button>
+				</div>
+			</div>
+
+			<button
+				id="btn-add"
+				class="btn-main btn-add"
+				onclick="aggiungiBancale()"
+				style="display: none"
+			>
+				+ NUOVO
+			</button>
+		</div>
+
+		<div id="magazzino" onclick="deselezionaTutto(event)"></div>
+
+		<div id="overlay" class="overlay"></div>
+
+		<div id="modal-confirm">
+			<h3>⚠ Attenzione</h3>
+			<p id="confirm-msg">Vuoi davvero eliminare?</p>
+			<div style="margin-top: 20px">
+				<button class="btn-confirm-no" onclick="chiudiConferma()">
+					Annulla
+				</button>
+				<button
+					class="btn-confirm-yes"
+					onclick="confermaEliminazione()"
+				>
+					ELIMINA
+				</button>
+			</div>
+		</div>
+
+		<div id="modal-list">
+			<div id="modal-header">
+				<h3 id="modal-title" style="margin: 0">Dettaglio</h3>
+				<button
+					onclick="chiudiModaleLista()"
+					style="
+						border: none;
+						background: none;
+						font-size: 24px;
+						cursor: pointer;
+					"
+				>
+					&times;
+				</button>
+			</div>
+			<div id="modal-body"></div>
+			<div id="modal-footer"></div>
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>

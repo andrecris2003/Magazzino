@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="it">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+		/>
+
+		<title>Magazzino</title>
+
+		<link
+			rel="icon"
+			href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjRkY5ODAwIi8+PHJlY3QgeD0iMTEyIiB5PSIxNDIiIHdpZHRoPSIyODgiIGhlaWdodD0iMjI4IiBmaWxsPSIjZmZmIiByeD0iMjAiLz48cGF0aCBkPSJNMjU2IDcwIEwxMDAgMTcwIEwxMDAgNDUwIEw0MTIgNDUwIEw0MTIgMTcwIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIyMCIvPjwvc3ZnPg=="
+		/>
+		<link
+			rel="apple-touch-icon"
+			href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjRkY5ODAwIi8+PHJlY3QgeD0iMTEyIiB5PSIxNDIiIHdpZHRoPSIyODgiIGhlaWdodD0iMjI4IiBmaWxsPSIjZmZmIiByeD0iMjAiLz48cGF0aCBkPSJNMjU2IDcwIEwxMDAgMTcwIEwxMDAgNDUwIEw0MTIgNDUwIEw0MTIgMTcwIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIyMCIvPjwvc3ZnPg=="
+		/>
+
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta
+			name="apple-mobile-web-app-status-bar-style"
+			content="black-translucent"
+		/>
+		<meta name="apple-mobile-web-app-title" content="Magazzino" />
+
+		<link
+			rel="manifest"
+			href="data:application/manifest+json;base64,ewogICJuYW1lIjogIkdlc3Rpb25lIE1hZ2F6emlubyIsCiAgInNob3J0X25hbWUiOiAiTWFnYXp6aW5vIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNlMGUwZTAiLAogICJ0aGVtZV9jb2xvciI6ICIjMzMzMzMzIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhZwVpYZENiMmc5SWpBd01DQTFNVEl4TlRJeUlpNDhmbUpsWTNSeRmRCMGlNQ0lqeXZOaUlpQjNhV1IwYRD0IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSI4MCIgZmlsbD0iI0ZGOTgwMCIvPjxyZWN0IHg9IjExMiIgeT0iMTQyIiB3aWR0aD0iMjg4IiBoZWlnaHQ9IjIyOCIgZmlsbD0iI2ZmZiIgcng9IjIwIi8+PC9zdmc+IiwKICAgICAgInR5cGVzIjogImltYWdlL3N2Zyt4bWwiLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIKICAgIH0KICBdCn0="
+		/>
+
+		<style>
+			/* --- STILI BASE --- */
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				font-family: "Segoe UI", sans-serif;
+				margin: 0;
+				padding: 0;
+				height: 100vh;
+				width: 100vw;
+				overflow: hidden;
+				display: flex;
+				flex-direction: column;
+				background-color: #e0e0e0;
+				/* Prevenzione refresh trascinando verso il basso su mobile */
+				overscroll-behavior-y: contain;
+			}
+
+			/* --- TOOLBAR --- */
+			#toolbar {
+				height: 80px;
+				background-color: #333;
+				color: white;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: 0 15px;
+				flex-shrink: 0;
+				border-bottom: 4px solid #555;
+				box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+				z-index: 200;
+			}
+
+			#tools-panel {
+				display: none;
+				align-items: center;
+				gap: 15px;
+				flex-grow: 1;
+				margin: 0 20px;
+				background: #444;
+				padding: 5px 20px;
+				border-radius: 8px;
+				height: 60px;
+				overflow-x: auto;
+				white-space: nowrap;
+			}
+
+			.tool-group {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				justify-content: center;
+				height: 100%;
+			}
+			.tool-group label {
+				font-size: 10px;
+				color: #ccc;
+				margin-bottom: 3px;
+				text-transform: uppercase;
+				font-weight: bold;
+			}
+
+			.inp-toolbar {
+				background: #fff;
+				border: none;
+				border-radius: 4px;
+				padding: 5px;
+				font-size: 14px;
+				height: 30px;
+				text-align: center;
+				cursor: pointer;
+			}
+			select.inp-toolbar {
+				width: 70px;
+			}
+			input[type="text"].inp-toolbar {
+				width: 100px;
+				text-align: left;
+				cursor: text;
+			}
+			input[type="color"] {
+				width: 80px;
+				min-width: 40px;
+				height: 30px;
+				padding: 0;
+				border: none;
+				cursor: pointer;
+				background: none;
+				border-radius: 4px;
+			}
+
+			.btn-main {
+				height: 44px;
+				padding: 0 20px;
+				border-radius: 6px;
+				border: none;
+				font-weight: bold;
+				cursor: pointer;
+				font-size: 14px;
+				text-transform: uppercase;
+				box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+				white-space: nowrap;
+			}
+			.btn-mode-base {
+				background: #607d8b;
+				color: white;
+				border-bottom: 3px solid #455a64;
+			}
+			.btn-mode-save {
+				background: #ff9800;
+				color: white;
+				border-bottom: 3px solid #f57c00;
+			}
+			.btn-add {
+				background: #4caf50;
+				color: white;
+				border-bottom: 3px solid #388e3c;
+			}
+
+			.btn-del-container {
+				margin-left: auto;
+				height: 100%;
+				display: flex;
+				align-items: center;
+				padding-left: 10px;
+				border-left: 1px solid #555;
+			}
+			.btn-del {
+				background: #c62828;
+				color: white;
+				font-size: 14px;
+				height: 40px;
+				padding: 0 15px;
+				border: none;
+				border-radius: 6px;
+				font-weight: bold;
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				gap: 5px;
+				border-bottom: 3px solid #8e0000;
+			}
+
+			/* --- AREA DI LAVORO --- */
+			#magazzino {
+				flex-grow: 1;
+				position: relative;
+				background-color: white;
+				background-image: radial-gradient(#999 2px, transparent 2px);
+				background-size: 20px 20px;
+				width: 100%;
+				overflow: hidden;
+				touch-action: none;
+			}
+
+			/* --- BANCALI --- */
+			.bancale {
+				position: absolute;
+				border-style: solid;
+				border-width: 3px;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: flex-start;
+				text-align: center;
+				font-size: 12px;
+				font-weight: bold;
+				box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
+				border-radius: 6px;
+				user-select: none;
+				padding-top: 5px;
+				overflow: hidden;
+			}
+
+			/* Animazione SOLO per riadattamento */
+			.animate-move {
+				transition: left 0.5s ease, top 0.5s ease;
+			}
+
+			.editable {
+				cursor: grab;
+				border-style: dashed !important;
+				border-color: #555 !important;
+				opacity: 0.9;
+			}
+			.selected {
+				border: 3px solid #2196f3 !important;
+				box-shadow: 0 0 15px #2196f3;
+				z-index: 100;
+				opacity: 1;
+			}
+			.error {
+				border-color: red !important;
+				background-color: #ffcccc !important;
+				z-index: 50;
+			}
+
+			.b-header {
+				pointer-events: none;
+				width: 100%;
+				padding-bottom: 2px;
+				border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+				margin-bottom: 2px;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				padding: 0 2px;
+			}
+			.b-info {
+				pointer-events: none;
+				font-size: 10px;
+				font-weight: normal;
+				opacity: 0.8;
+			}
+
+			/* --- MODALI --- */
+			.overlay {
+				display: none;
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background: rgba(0, 0, 0, 0.6);
+				z-index: 999;
+				backdrop-filter: blur(3px);
+			}
+
+			#modal-list {
+				display: none;
+				position: fixed;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				background: white;
+				border-radius: 10px;
+				width: 90%;
+				max-width: 450px;
+				z-index: 1000;
+				height: 80vh;
+				flex-direction: column;
+				box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+			}
+
+			#modal-confirm {
+				display: none;
+				position: fixed;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				background: white;
+				border-radius: 12px;
+				width: 300px;
+				padding: 20px;
+				z-index: 1100;
+				text-align: center;
+				border: 2px solid #333;
+				box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+			}
+			.btn-confirm-yes {
+				background: #c62828;
+				color: white;
+				padding: 10px 20px;
+				border: none;
+				border-radius: 5px;
+				cursor: pointer;
+				font-weight: bold;
+				margin: 5px;
+			}
+			.btn-confirm-no {
+				background: #777;
+				color: white;
+				padding: 10px 20px;
+				border: none;
+				border-radius: 5px;
+				cursor: pointer;
+				font-weight: bold;
+				margin: 5px;
+			}
+
+			/* Modale Liste */
+			#modal-header {
+				padding: 15px;
+				background: #eee;
+				border-bottom: 1px solid #ccc;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+			#modal-body {
+				flex-grow: 1;
+				overflow-y: auto;
+				padding: 15px;
+			}
+			#modal-footer {
+				padding: 15px;
+				background: #eee;
+				border-top: 1px solid #ccc;
+				display: flex;
+				gap: 10px;
+			}
+
+			.riga-item {
+				display: flex;
+				gap: 10px;
+				margin-bottom: 8px;
+				align-items: center;
+				padding: 8px;
+				background: #f9f9f9;
+				border-radius: 4px;
+				border: 1px solid #eee;
+			}
+			.read-only-text {
+				font-size: 16px;
+				width: 100%;
+			}
+			.pos-badge {
+				background: #333;
+				color: white;
+				padding: 2px 6px;
+				border-radius: 4px;
+				font-size: 12px;
+				min-width: 30px;
+				text-align: center;
+			}
+			.inp-pos {
+				width: 50px;
+				text-align: center;
+				padding: 5px;
+				font-weight: bold;
+			}
+			.inp-obj {
+				flex-grow: 1;
+				padding: 8px;
+				border: 1px solid #ccc;
+				border-radius: 4px;
+			}
+			.btn-action {
+				padding: 10px;
+				flex-grow: 1;
+				border: none;
+				border-radius: 5px;
+				font-weight: bold;
+				cursor: pointer;
+				color: white;
+			}
+			.btn-edit-list {
+				background: #ff9800;
+			}
+			.btn-save-list {
+				background: #4caf50;
+			}
+			.btn-close {
+				background: #999;
+			}
+			.btn-icon {
+				background: #ddd;
+				border: none;
+				border-radius: 3px;
+				width: 30px;
+				height: 30px;
+				cursor: pointer;
+			}
+			.btn-icon-del {
+				background: #ffcdd2;
+				color: #c62828;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="toolbar">
+			<button
+				id="btn-mode"
+				class="btn-main btn-mode-base"
+				onclick="toggleMode()"
+			>
+				MODIFICA
+			</button>
+
+			<div id="tools-panel" style="display: none">
+				<div class="tool-group">
+					<label>Nome</label>
+					<input
+						type="text"
+						id="inp-name"
+						class="inp-toolbar"
+						placeholder="Es. A1"
+						oninput="updateBancaleProps()"
+					/>
+				</div>
+				<div class="tool-group">
+					<label>Largh.</label>
+					<select
+						id="inp-w"
+						class="inp-toolbar"
+						onchange="updateBancaleProps()"
+					>
+						<option value="40">40</option>
+						<option value="60">60</option>
+						<option value="80">80</option>
+						<option value="100">100</option>
+						<option value="120">120</option>
+						<option value="140">140</option>
+						<option value="160">160</option>
+						<option value="180">180</option>
+						<option value="200">200</option>
+						<option value="240">240</option>
+						<option value="300">300</option>
+					</select>
+				</div>
+				<div class="tool-group">
+					<label>Alt.</label>
+					<select
+						id="inp-h"
+						class="inp-toolbar"
+						onchange="updateBancaleProps()"
+					>
+						<option value="40">40</option>
+						<option value="60">60</option>
+						<option value="80">80</option>
+						<option value="100">100</option>
+						<option value="120">120</option>
+						<option value="140">140</option>
+						<option value="160">160</option>
+						<option value="180">180</option>
+						<option value="200">200</option>
+						<option value="240">240</option>
+						<option value="300">300</option>
+					</select>
+				</div>
+				<div class="tool-group" style="flex-grow: 1; max-width: 100px">
+					<label>Sfondo</label>
+					<input
+						type="color"
+						id="inp-bg"
+						onchange="updateBancaleProps()"
+					/>
+				</div>
+				<div class="tool-group" style="flex-grow: 1; max-width: 100px">
+					<label>Testo</label>
+					<input
+						type="color"
+						id="inp-color"
+						onchange="updateBancaleProps()"
+					/>
+				</div>
+				<div class="btn-del-container">
+					<button class="btn-del" onclick="richiediEliminazione()">
+						<span>🗑 ELIMINA</span>
+					</button>
+				</div>
+			</div>
+
+			<button
+				id="btn-add"
+				class="btn-main btn-add"
+				onclick="aggiungiBancale()"
+				style="display: none"
+			>
+				+ NUOVO
+			</button>
+		</div>
+
+		<div id="magazzino" onclick="deselezionaTutto(event)"></div>
+
+		<div id="overlay" class="overlay"></div>
+
+		<div id="modal-confirm">
+			<h3>⚠ Attenzione</h3>
+			<p id="confirm-msg">Vuoi davvero eliminare?</p>
+			<div style="margin-top: 20px">
+				<button class="btn-confirm-no" onclick="chiudiConferma()">
+					Annulla
+				</button>
+				<button
+					class="btn-confirm-yes"
+					onclick="confermaEliminazione()"
+				>
+					ELIMINA
+				</button>
+			</div>
+		</div>
+
+		<div id="modal-list">
+			<div id="modal-header">
+				<h3 id="modal-title" style="margin: 0">Dettaglio</h3>
+				<button
+					onclick="chiudiModaleLista()"
+					style="
+						border: none;
+						background: none;
+						font-size: 24px;
+						cursor: pointer;
+					"
+				>
+					&times;
+				</button>
+			</div>
+			<div id="modal-body"></div>
+			<div id="modal-footer"></div>
+		</div>
+
+		<script>
+			const GRID_SIZE = 20;
+			let isEditMode = false;
+			let internalEditActive = false;
+			let datiBancali = [];
+			let selectedId = null;
+			let currentOpenId = null;
+
+			caricaDati();
+
+			// --- RIDIMENSIONAMENTO & MEMORIA ---
+			let resizeTimeout;
+			window.addEventListener("resize", () => {
+				clearTimeout(resizeTimeout);
+				resizeTimeout = setTimeout(ricalcolaPosizioni, 300);
+			});
+
+			function ricalcolaPosizioni() {
+				const magazzino = document.getElementById("magazzino");
+				const maxW = magazzino.offsetWidth;
+				const maxH = magazzino.offsetHeight;
+				let changesMade = false;
+
+				document
+					.querySelectorAll(".bancale")
+					.forEach((el) => el.classList.add("animate-move"));
+
+				const copiaOrdinata = [...datiBancali].sort(
+					(a, b) => a.origY - b.origY || a.origX - b.origX
+				);
+				let piazzati = [];
+
+				copiaOrdinata.forEach((b) => {
+					let testX = b.origX;
+					let testY = b.origY;
+					let deveSpostarsi = false;
+
+					if (testX + b.w > maxW || testY + b.h > maxH)
+						deveSpostarsi = true;
+
+					if (!deveSpostarsi) {
+						for (let p of piazzati) {
+							if (
+								testX < p.x + p.w &&
+								testX + b.w > p.x &&
+								testY < p.y + p.h &&
+								testY + b.h > p.y
+							) {
+								deveSpostarsi = true;
+								break;
+							}
+						}
+					}
+
+					if (deveSpostarsi) {
+						const nuovoPosto = trovaPrimoSpazioLibero(
+							b.w,
+							b.h,
+							maxW,
+							maxH,
+							b.id,
+							piazzati
+						);
+						if (nuovoPosto) {
+							b.x = nuovoPosto.x;
+							b.y = nuovoPosto.y;
+						} else {
+							b.x = Math.max(0, Math.min(b.origX, maxW - b.w));
+							b.y = Math.max(0, Math.min(b.origY, maxH - b.h));
+						}
+					} else {
+						b.x = b.origX;
+						b.y = b.origY;
+					}
+					piazzati.push(b);
+				});
+
+				renderMappa();
+				setTimeout(() => {
+					document
+						.querySelectorAll(".bancale")
+						.forEach((el) => el.classList.remove("animate-move"));
+				}, 600);
+			}
+
+			function trovaPrimoSpazioLibero(
+				w,
+				h,
+				containerW,
+				containerH,
+				myId,
+				giaPiazzati
+			) {
+				for (let y = 0; y <= containerH - h; y += GRID_SIZE) {
+					for (let x = 0; x <= containerW - w; x += GRID_SIZE) {
+						let collisione = false;
+						for (let other of giaPiazzati) {
+							if (other.id !== myId) {
+								if (
+									x < other.x + other.w &&
+									x + w > other.x &&
+									y < other.y + other.h &&
+									y + h > other.y
+								) {
+									collisione = true;
+									break;
+								}
+							}
+						}
+						if (!collisione) return { x: x, y: y };
+					}
+				}
+				return null;
+			}
+
+			// --- CORE ---
+			function caricaDati() {
+				const mem = localStorage.getItem("magazzino_v12");
+				if (mem) {
+					datiBancali = JSON.parse(mem);
+					datiBancali.forEach((b) => {
+						if (b.origX === undefined) b.origX = b.x;
+						if (b.origY === undefined) b.origY = b.y;
+					});
+				} else {
+					datiBancali = [
+						{
+							id: Date.now(),
+							name: "A1",
+							x: 60,
+							y: 60,
+							origX: 60,
+							origY: 60,
+							w: 80,
+							h: 120,
+							bg: "#eeeeee",
+							color: "#000000",
+							sezioni: [{ pos: "1", val: "" }],
+						},
+					];
+				}
+				setTimeout(ricalcolaPosizioni, 100);
+			}
+
+			function salvaDati() {
+				localStorage.setItem(
+					"magazzino_v12",
+					JSON.stringify(datiBancali)
+				);
+			}
+
+			function toggleMode() {
+				if (isEditMode) {
+					if (checkCollisions()) {
+						alert("⚠️ Bancali sovrapposti!");
+						return;
+					}
+					selectedId = null;
+					document.getElementById("tools-panel").style.display =
+						"none";
+					salvaDati();
+				}
+				isEditMode = !isEditMode;
+				aggiornaUI();
+				renderMappa();
+			}
+
+			function aggiornaUI() {
+				const btn = document.getElementById("btn-mode");
+				const btnAdd = document.getElementById("btn-add");
+				if (isEditMode) {
+					btn.innerText = "SALVA MODIFICHE";
+					btn.className = "btn-main btn-mode-save";
+					btnAdd.style.display = "block";
+					document.body.style.backgroundColor = "#cfd8dc";
+				} else {
+					btn.innerText = "MODIFICA";
+					btn.className = "btn-main btn-mode-base";
+					btnAdd.style.display = "none";
+					document.body.style.backgroundColor = "#e0e0e0";
+				}
+			}
+
+			function renderMappa() {
+				const area = document.getElementById("magazzino");
+				area.innerHTML = "";
+
+				datiBancali.forEach((b) => {
+					const el = document.createElement("div");
+					el.className = "bancale";
+					el.style.left = b.x + "px";
+					el.style.top = b.y + "px";
+					el.style.width = b.w + "px";
+					el.style.height = b.h + "px";
+					el.style.backgroundColor = b.bg || "#eeeeee";
+					el.style.color = b.color || "#000000";
+
+					if (!isEditMode) {
+						const total = b.sezioni.length;
+						const filled = b.sezioni.filter(
+							(s) => s.val.trim() !== ""
+						).length;
+						if (filled === 0) el.style.borderColor = "#555";
+						else if (filled < total)
+							el.style.borderColor = "#FF9800";
+						else if (total > 0 && filled === total)
+							el.style.borderColor = "#2E7D32";
+					}
+
+					if (b.error) el.classList.add("error");
+					if (isEditMode) el.classList.add("editable");
+					if (isEditMode && b.id === selectedId)
+						el.classList.add("selected");
+
+					const count = b.sezioni.filter(
+						(s) => s.val.trim() !== ""
+					).length;
+					el.innerHTML = `<div class="b-header">${
+						b.name || "ID:" + b.id
+					}</div><div class="b-info">${count} Oggetti</div>`;
+
+					if (isEditMode) gestisciInputEdit(el, b);
+					else
+						el.onclick = (e) => {
+							e.stopPropagation();
+							apriModaleLista(b.id);
+						};
+					area.appendChild(el);
+				});
+			}
+
+			function snapToGrid(val) {
+				return Math.round(val / GRID_SIZE) * GRID_SIZE;
+			}
+
+			function gestisciInputEdit(el, b) {
+				let startX,
+					startY,
+					initX,
+					initY,
+					moved = false;
+				const start = (e) => {
+					if (e.target.closest("#tools-panel")) return;
+					moved = false;
+					const t = e.touches ? e.touches[0] : e;
+					startX = t.clientX;
+					startY = t.clientY;
+					initX = b.x;
+					initY = b.y;
+					document.addEventListener("mousemove", move);
+					document.addEventListener("mouseup", end);
+					document.addEventListener("touchmove", move, {
+						passive: false,
+					});
+					document.addEventListener("touchend", end);
+				};
+				const move = (e) => {
+					moved = true;
+					const t = e.touches ? e.touches[0] : e;
+					const dx = t.clientX - startX;
+					const dy = t.clientY - startY;
+					let newX = snapToGrid(initX + dx);
+					let newY = snapToGrid(initY + dy);
+					const maxW =
+						document.getElementById("magazzino").offsetWidth - b.w;
+					const maxH =
+						document.getElementById("magazzino").offsetHeight - b.h;
+					if (newX < 0) newX = 0;
+					if (newX > maxW) newX = maxW;
+					if (newY < 0) newY = 0;
+					if (newY > maxH) newY = maxH;
+					b.x = newX;
+					b.y = newY;
+					el.style.left = newX + "px";
+					el.style.top = newY + "px";
+					e.preventDefault();
+				};
+				const end = () => {
+					document.removeEventListener("mousemove", move);
+					document.removeEventListener("mouseup", end);
+					document.removeEventListener("touchmove", move);
+					document.removeEventListener("touchend", end);
+					if (!moved) selezionaBancale(b);
+					else {
+						b.origX = b.x;
+						b.origY = b.y;
+						renderMappa();
+					}
+				};
+				el.addEventListener("mousedown", start);
+				el.addEventListener("touchstart", start, { passive: false });
+			}
+
+			function selezionaBancale(b) {
+				selectedId = b.id;
+				document.getElementById("tools-panel").style.display = "flex";
+				document.getElementById("inp-name").value = b.name || "";
+				document.getElementById("inp-w").value = b.w;
+				document.getElementById("inp-h").value = b.h;
+				document.getElementById("inp-bg").value = b.bg || "#eeeeee";
+				document.getElementById("inp-color").value =
+					b.color || "#000000";
+				renderMappa();
+			}
+
+			function deselezionaTutto(e) {
+				if (e.target.id === "magazzino") {
+					selectedId = null;
+					document.getElementById("tools-panel").style.display =
+						"none";
+					renderMappa();
+				}
+			}
+
+			function updateBancaleProps() {
+				if (!selectedId) return;
+				const b = datiBancali.find((x) => x.id === selectedId);
+				b.name = document.getElementById("inp-name").value;
+				b.w = parseInt(document.getElementById("inp-w").value);
+				b.h = parseInt(document.getElementById("inp-h").value);
+				b.bg = document.getElementById("inp-bg").value;
+				b.color = document.getElementById("inp-color").value;
+				renderMappa();
+			}
+
+			function aggiungiBancale() {
+				const nuovo = {
+					id: Date.now(),
+					name: "Nuovo",
+					x: 40,
+					y: 40,
+					origX: 40,
+					origY: 40,
+					w: 80,
+					h: 120,
+					bg: "#eeeeee",
+					color: "#000000",
+					sezioni: [
+						{ pos: "1", val: "" },
+						{ pos: "2", val: "" },
+					],
+				};
+				const mag = document.getElementById("magazzino");
+				const pos = trovaPrimoSpazioLibero(
+					80,
+					120,
+					mag.offsetWidth,
+					mag.offsetHeight,
+					nuovo.id,
+					datiBancali
+				);
+				if (pos) {
+					nuovo.x = pos.x;
+					nuovo.y = pos.y;
+					nuovo.origX = pos.x;
+					nuovo.origY = pos.y;
+				}
+				datiBancali.push(nuovo);
+				selezionaBancale(nuovo);
+			}
+
+			function richiediEliminazione() {
+				if (!selectedId) return;
+				const b = datiBancali.find((x) => x.id === selectedId);
+				document.getElementById(
+					"confirm-msg"
+				).innerText = `Eliminare "${b.name || "bancale"}"?`;
+				document.getElementById("overlay").style.display = "block";
+				document.getElementById("modal-confirm").style.display =
+					"block";
+			}
+
+			function chiudiConferma() {
+				document.getElementById("modal-confirm").style.display = "none";
+				if (
+					document.getElementById("modal-list").style.display ===
+					"none"
+				)
+					document.getElementById("overlay").style.display = "none";
+			}
+
+			function confermaEliminazione() {
+				if (selectedId) {
+					datiBancali = datiBancali.filter(
+						(x) => x.id !== selectedId
+					);
+					selectedId = null;
+					document.getElementById("tools-panel").style.display =
+						"none";
+					salvaDati();
+					renderMappa();
+				}
+				chiudiConferma();
+			}
+
+			function apriModaleLista(id) {
+				currentOpenId = id;
+				internalEditActive = false;
+				renderModaleContenuto();
+				document.getElementById("overlay").style.display = "block";
+				document.getElementById("modal-list").style.display = "flex";
+			}
+
+			function chiudiModaleLista() {
+				document.getElementById("modal-list").style.display = "none";
+				document.getElementById("overlay").style.display = "none";
+				internalEditActive = false;
+			}
+
+			function renderModaleContenuto() {
+				const b = datiBancali.find((x) => x.id === currentOpenId);
+				if (!b) return;
+				document.getElementById("modal-title").innerText =
+					b.name || "ID: " + b.id;
+				const body = document.getElementById("modal-body");
+				const footer = document.getElementById("modal-footer");
+				body.innerHTML = "";
+				footer.innerHTML = "";
+				if (b.sezioni.length === 0 && !internalEditActive)
+					body.innerHTML =
+						'<p style="text-align:center; color:#999; margin-top:50px">Vuoto.</p>';
+				b.sezioni.forEach((s, idx) => {
+					const riga = document.createElement("div");
+					riga.className = "riga-item";
+					if (internalEditActive) {
+						riga.innerHTML = `<div style="display:flex; flex-direction:column; gap:2px;"><button class="btn-icon" onclick="spostaRiga(${idx}, -1)">▲</button><button class="btn-icon" onclick="spostaRiga(${idx}, 1)">▼</button></div><input class="inp-pos" value="${s.pos}" id="pos-${idx}"><input class="inp-obj" value="${s.val}" id="val-${idx}"><button class="btn-icon btn-icon-del" onclick="rimuoviRiga(${idx})">✖</button>`;
+					} else {
+						riga.innerHTML = `<span class="pos-badge">${
+							s.pos
+						}</span><span class="read-only-text">${
+							s.val || "-"
+						}</span>`;
+					}
+					body.appendChild(riga);
+				});
+				if (internalEditActive) {
+					const btnAdd = document.createElement("button");
+					btnAdd.innerText = "+ Aggiungi Riga";
+					btnAdd.style.width = "100%";
+					btnAdd.style.padding = "10px";
+					btnAdd.style.cursor = "pointer";
+					btnAdd.onclick = aggiungiRiga;
+					body.appendChild(btnAdd);
+					footer.innerHTML = `<button class="btn-action btn-close" onclick="annullaModificheInterne()">Annulla</button><button class="btn-action btn-save-list" onclick="salvaModificheInterne()">Salva</button>`;
+				} else {
+					footer.innerHTML = `<button class="btn-action btn-close" onclick="chiudiModaleLista()">Chiudi</button><button class="btn-action btn-edit-list" onclick="attivaModificaInterna()">🖊 Modifica Lista</button>`;
+				}
+			}
+
+			function attivaModificaInterna() {
+				internalEditActive = true;
+				renderModaleContenuto();
+			}
+			function annullaModificheInterne() {
+				internalEditActive = false;
+				renderModaleContenuto();
+			}
+			function syncInputToData() {
+				const b = datiBancali.find((x) => x.id === currentOpenId);
+				b.sezioni.forEach((s, i) => {
+					const p = document.getElementById(`pos-${i}`);
+					const v = document.getElementById(`val-${i}`);
+					if (p) s.pos = p.value;
+					if (v) s.val = v.value;
+				});
+			}
+			function salvaModificheInterne() {
+				syncInputToData();
+				salvaDati();
+				internalEditActive = false;
+				renderMappa();
+				renderModaleContenuto();
+			}
+			function aggiungiRiga() {
+				syncInputToData();
+				const b = datiBancali.find((x) => x.id === currentOpenId);
+				b.sezioni.push({
+					pos: (b.sezioni.length + 1).toString(),
+					val: "",
+				});
+				renderModaleContenuto();
+			}
+			function rimuoviRiga(idx) {
+				syncInputToData();
+				const b = datiBancali.find((x) => x.id === currentOpenId);
+				b.sezioni.splice(idx, 1);
+				renderModaleContenuto();
+			}
+			function spostaRiga(idx, dir) {
+				syncInputToData();
+				const b = datiBancali.find((x) => x.id === currentOpenId);
+				const newIdx = idx + dir;
+				if (newIdx >= 0 && newIdx < b.sezioni.length) {
+					const temp = b.sezioni[idx];
+					b.sezioni[idx] = b.sezioni[newIdx];
+					b.sezioni[newIdx] = temp;
+					renderModaleContenuto();
+				}
+			}
+
+			function checkCollisions() {
+				let collision = false;
+				datiBancali.forEach((b) => (b.error = false));
+				for (let i = 0; i < datiBancali.length; i++) {
+					for (let j = i + 1; j < datiBancali.length; j++) {
+						const b1 = datiBancali[i];
+						const b2 = datiBancali[j];
+						if (
+							b1.x < b2.x + b2.w &&
+							b1.x + b1.w > b2.x &&
+							b1.y < b2.y + b2.h &&
+							b1.y + b1.h > b2.y
+						) {
+							b1.error = true;
+							b2.error = true;
+							collision = true;
+						}
+					}
+				}
+				if (collision) renderMappa();
+				return collision;
+			}
+		</script>
+	</body>
+</html>
