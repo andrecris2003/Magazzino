@@ -121,3 +121,10 @@ input[type="color"] {
 .btn-edit-list { background: #FF9800; } .btn-save-list { background: #4CAF50; } .btn-close { background: #999; }
 .btn-icon { background: #ddd; border: none; border-radius: 3px; width: 30px; height: 30px; cursor: pointer;}
 .btn-icon-del { background: #ffcdd2; color: #c62828;}
+
+/*
+Copyright (C) 2026 Andrea Cristofaro
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License v3.
+*/
